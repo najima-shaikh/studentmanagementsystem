@@ -39,25 +39,29 @@ export default function App() {
           {/* Public Route: Admin Login */}
           <Route path="/login" element={<LoginPage />} />
 
-          {/* Protected Admin Routes */}
+          {/* Protected Routes */}
           <Route element={<ProtectedRoute />}>
             <Route element={<Layout />}>
               <Route path="/" element={<Navigate to="/dashboard" replace />} />
-              <Route path="/dashboard" element={<DashboardPage />} />
-              <Route path="/students" element={<StudentsPage />} />
-              <Route path="/students/add" element={<AddStudentPage />} />
-              <Route path="/students/edit/:id" element={<EditStudentPage />} />
-              <Route path="/subjects" element={<SubjectsPage />} />
-              <Route path="/subjects/add" element={<AddSubjectPage />} />
-              <Route path="/examinations" element={<ExaminationsPage />} />
-              <Route path="/marks-entry" element={<MarksEntryPage />} />
-              <Route path="/marks-entry/:resultId" element={<MarksEntryPage />} />
-              <Route path="/results" element={<ResultsPage />} />
               <Route path="/result-search" element={<ResultSearchPage />} />
               <Route path="/marksheet" element={<MarksheetPage />} />
               <Route path="/marksheet/:id" element={<MarksheetPage />} />
-              <Route path="/analytics" element={<AnalyticsPage />} />
               <Route path="/profile" element={<ProfilePage />} />
+
+              {/* Admin & Teacher Only Routes */}
+              <Route element={<ProtectedRoute allowedRoles={['admin', 'teacher']} />}>
+                <Route path="/dashboard" element={<DashboardPage />} />
+                <Route path="/students" element={<StudentsPage />} />
+                <Route path="/students/add" element={<AddStudentPage />} />
+                <Route path="/students/edit/:id" element={<EditStudentPage />} />
+                <Route path="/subjects" element={<SubjectsPage />} />
+                <Route path="/subjects/add" element={<AddSubjectPage />} />
+                <Route path="/examinations" element={<ExaminationsPage />} />
+                <Route path="/marks-entry" element={<MarksEntryPage />} />
+                <Route path="/marks-entry/:resultId" element={<MarksEntryPage />} />
+                <Route path="/results" element={<ResultsPage />} />
+                <Route path="/analytics" element={<AnalyticsPage />} />
+              </Route>
             </Route>
           </Route>
 

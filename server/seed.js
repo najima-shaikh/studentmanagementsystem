@@ -23,14 +23,25 @@ async function seedSampleData({ reset = false } = {}) {
     }
   }
 
-  // 1. Admin Account
+  // 1. Admin & Teacher Accounts
   const admin = await Admin.create({
     name: 'Dr. Priya Deshmukh',
     email: 'admin@eduresult.edu',
     password: 'Admin@123',
     role: 'Controller of Examinations',
+    accountType: 'admin',
     department: 'Academic Evaluation Cell',
     phone: '+91 98201 44550',
+  });
+
+  await Admin.create({
+    name: 'Prof. Rajesh Kulkarni',
+    email: 'teacher@eduresult.edu',
+    password: 'Teacher@123',
+    role: 'Subject Faculty',
+    accountType: 'teacher',
+    department: 'Computer Science',
+    phone: '+91 98201 44551',
   });
 
   // 2. Subjects

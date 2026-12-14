@@ -24,9 +24,10 @@ export function AuthProvider({ children }) {
       }
       try {
         const res = await authService.getProfile();
-        if (active && res.data?.admin) {
-          setAdmin(res.data.admin);
-          localStorage.setItem('eduresult_admin', JSON.stringify(res.data.admin));
+        const profile = res.data?.user || res.data?.admin;
+        if (active && profile) {
+          setAdmin(profile);
+          localStorage.setItem('eduresult_admin', JSON.stringify(profile));
         }
       } catch {
         if (active) {
@@ -45,14 +46,26 @@ export function AuthProvider({ children }) {
     };
   }, [token]);
 
-  const login = async (email, password) => {
-    const res = await authService.login({ email, password });
-    const { token: newToken, admin: adminData } = res.data;
+  const login = async (email, password, role) => {
+    const res = await authService.login({ email, password, role });
+    const { token: newToken } = res.data;
+    const userData = res.data.user || res.data.admin;
     localStorage.setItem('eduresult_token', newToken);
-    localStorage.setItem('eduresult_admin', JSON.stringify(adminData));
+    localStorage.setItem('eduresult_admin', JSON.stringify(userData));
     setToken(newToken);
-    setAdmin(adminData);
-    return adminData;
+    setAdmin(userData);
+    return userData;
+  };
+
+  const registerStudent = async (payload) => {
+    const res = await authService.register(payload);
+    const { token: newToken } = res.data;
+    const userData = res.data.user || res.data.admin;
+    localStorage.setItem('eduresult_token', newToken);
+    localStorage.setItem('eduresult_admin', JSON.stringify(userData));
+    setToken(newToken);
+    setAdmin(userData);
+    return userData;
   };
 
   const logout = () => {
@@ -71,10 +84,13 @@ export function AuthProvider({ children }) {
     <AuthContext.Provider
       value={{
         admin,
+        user: admin,
+        accountType: admin?.accountType || 'admin',
         token,
         loading,
         isAuthenticated: Boolean(token && admin),
         login,
+        registerStudent,
         logout,
         updateAdminState,
       }}

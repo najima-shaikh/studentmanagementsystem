@@ -6,11 +6,11 @@ const {
   updateStudent,
   deleteStudent,
 } = require('../controllers/studentController');
-const { protect } = require('../middleware/authMiddleware');
+const { protect, authorize } = require('../middleware/authMiddleware');
 
 const router = express.Router();
 
-router.use(protect);
+router.use(protect, authorize('admin', 'teacher'));
 
 router.route('/').get(getStudents).post(createStudent);
 router.route('/:id').get(getStudentById).put(updateStudent).delete(deleteStudent);

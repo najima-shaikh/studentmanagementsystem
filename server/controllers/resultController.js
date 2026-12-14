@@ -28,6 +28,7 @@ async function getResults(req, res, next) {
   try {
     const { examination, status } = req.query;
     const query = {};
+    if (req.accountType === 'student') query.student = req.user._id;
     if (examination) query.examination = examination;
     if (status) query.status = status;
 
@@ -71,7 +72,11 @@ async function searchResults(req, res, next) {
     }
 
     const resultQuery = {};
-    if (matchingStudentIds) resultQuery.student = { $in: matchingStudentIds };
+    if (req.accountType === 'student') {
+      resultQuery.student = req.user._id;
+    } else if (matchingStudentIds) {
+      resultQuery.student = { $in: matchingStudentIds };
+    }
     if (examination && examination.trim()) resultQuery.examination = examination.trim();
 
     const results = await Result.find(resultQuery)
@@ -94,6 +99,9 @@ async function getResultById(req, res, next) {
 
     if (!result) {
       return res.status(404).json({ message: 'Result not found.' });
+    }
+    if (req.accountType === 'student' && String(result.student._id) !== String(req.user._id)) {
+      return res.status(403).json({ message: 'Access denied. You can only view your own marksheet.' });
     }
     res.json({ result });
   } catch (err) {

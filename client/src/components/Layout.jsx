@@ -53,6 +53,20 @@ const NAV_SECTIONS = [
   },
 ];
 
+const STUDENT_NAV_SECTIONS = [
+  {
+    label: 'Results & Reports',
+    items: [
+      { to: '/result-search', label: 'My Results', icon: Search },
+      { to: '/marksheet', label: 'Printable Marksheet', icon: Printer },
+    ],
+  },
+  {
+    label: 'Account',
+    items: [{ to: '/profile', label: 'My Profile', icon: UserCheck }],
+  },
+];
+
 const ROUTE_TITLES = [
   { match: '/dashboard', title: 'Academic Dashboard', subtitle: 'Real-time overview of students, exams, and results' },
   { match: '/students/add', title: 'Add New Student', subtitle: 'Register a student profile into the academic database' },
@@ -71,9 +85,11 @@ const ROUTE_TITLES = [
 
 export default function Layout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const { admin, logout } = useAuth();
+  const { admin, accountType, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+
+  const navSections = accountType === 'student' ? STUDENT_NAV_SECTIONS : NAV_SECTIONS;
 
   const currentMeta =
     ROUTE_TITLES.find((r) => location.pathname.startsWith(r.match)) || {
@@ -122,7 +138,7 @@ export default function Layout() {
         </div>
 
         <nav className="sidebar-nav" aria-label="Primary navigation">
-          {NAV_SECTIONS.map((section) => (
+          {navSections.map((section) => (
             <div key={section.label}>
               <div className="sidebar-section-label">{section.label}</div>
               {section.items.map((item) => {

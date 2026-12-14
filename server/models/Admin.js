@@ -27,6 +27,11 @@ const adminSchema = new mongoose.Schema(
       default: 'Examination Controller',
       trim: true,
     },
+    accountType: {
+      type: String,
+      enum: ['admin', 'teacher'],
+      default: 'admin',
+    },
     department: {
       type: String,
       default: 'Examination Cell',

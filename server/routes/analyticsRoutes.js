@@ -1,10 +1,10 @@
 const express = require('express');
 const { getDashboardStats, getPerformanceAnalytics } = require('../controllers/analyticsController');
-const { protect } = require('../middleware/authMiddleware');
+const { protect, authorize } = require('../middleware/authMiddleware');
 
 const router = express.Router();
 
-router.use(protect);
+router.use(protect, authorize('admin', 'teacher'));
 
 router.get('/dashboard', getDashboardStats);
 router.get('/performance', getPerformanceAnalytics);
