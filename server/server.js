@@ -28,6 +28,16 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', service: 'EduResult Student Result Management API' });
 });
 
+// Ensure MongoDB is connected in serverless environments (e.g. Vercel)
+app.use('/api', async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
+
 // REST API Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/students', studentRoutes);
@@ -58,4 +68,7 @@ if (require.main === module) {
   startServer();
 }
 
-module.exports = { app, startServer };
+app.app = app;
+app.startServer = startServer;
+
+module.exports = app;
